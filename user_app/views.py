@@ -118,3 +118,4 @@ class LogoutView(View):
 
 def index(request):
     return HttpResponse("<h1>موفق</h1>")
+    
