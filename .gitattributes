@@ -1,0 +1,6 @@
+# Ignore templates and static files for language stats
+templates/** linguist-vendored
+static/** linguist-vendored
+*.html linguist-detectable=false
+*.css linguist-detectable=false
+*.js linguist-detectable=false
