@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<!--
+  pycourse — صفحه تأیید کد (OTP)
+  قالب آموزشی دوره جنگو | بدون AJAX؛ ارسال کد با متد POST.
+  کد ۶ رقمی در یک فیلد مخفی (otp-value) جمع و به جنگو ارسال می‌شود.
+-->
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تأیید کد | pycourse</title>
+  <link rel="stylesheet" href='{% static "assets/css/style.css"%}' />
+
+</head>
+<body>
+  <main class="auth">
+    <span class="blob blob--a"></span>
+    <span class="blob blob--b"></span>
+    <span class="blob blob--c"></span>
+
+    <aside class="brand">
+      <div class="brand__top reveal">
+        <span class="logo"><span>&lt;py/&gt;</span></span>
+        <span class="brand__name">
+          <b>pycourse</b>
+          <small>آموزش برنامه‌نویسی پایتون و هوش مصنوعی</small>
+        </span>
+      </div>
+
+      <div class="brand__art reveal">
+        <canvas data-constellation></canvas>
+        <div class="art-caption">
+          <h2>یک قدم تا ورود</h2>
+          <p>کد تأییدی که برایت فرستادیم را وارد کن تا حسابت فعال شود.</p>
+        </div>
+      </div>
+
+      <div class="brand__foot reveal">
+        <span class="dot-live"></span>
+        <span>کد فقط ۲ دقیقه اعتبار دارد</span>
+      </div>
+    </aside>
+
+    <section class="panel">
+      <div class="card">
+        <header class="card__head">
+          <h1 class="card__title">تأیید حساب</h1>
+          <p class="card__sub">
+            کد ۶ رقمی به ایمیل
+            <!-- در جنگو می‌توانید آدرس را پویا کنید: {{ user_email }} -->
+            <span class="otp-mailto">name@example.com</span>
+            ارسال شد.
+          </p>
+        </header>
+
+        <!--
+          نکته جنگو:
+
+            {% csrf_token %}
+          کد کامل در input مخفی name="otp" قرار می‌گیرد و در ویو با
+          request.POST.get("otp") خوانده می‌شود.
+        -->
+        <form id="otp-form" method="post" action="" novalidate>
+             {% csrf_token %}
+
+          <div class="form">
+            <div class="otp" aria-label="کد تأیید شش رقمی">
+<!--              <input class="otp__box" type="text" inputmode="numeric" maxlength="1" aria-label="رقم ۱" />-->
+<!--              <input class="otp__box" type="text" inputmode="numeric" maxlength="1" aria-label="رقم ۲" />-->
+<!--              <input class="otp__box" type="text" inputmode="numeric" maxlength="1" aria-label="رقم ۳" />-->
+<!--              <input class="otp__box" type="text" inputmode="numeric" maxlength="1" aria-label="رقم ۴" />-->
+<!--              <input class="otp__box" type="text" inputmode="numeric" maxlength="1" aria-label="رقم ۵" />-->
+<!--              <input class="otp__box" type="text" inputmode="numeric" maxlength="1" aria-label="رقم ۶" />-->
+              {{ form.digit_1 }}
+              {{ form.digit_2 }}
+              {{ form.digit_3 }}
+              {{ form.digit_4 }}
+              {{ form.digit_5 }}
+              {{ form.digit_6 }}
+            </div>
+            <div class="error-text show-error" style="justify-content: center;margin-top: 5px;">
+              <span>
+                {{ form.digit_1.errors|join:" " }}
+                {{ form.digit_2.errors|join:" " }}
+                {{ form.digit_3.errors|join:" " }}
+                {{ form.digit_4.errors|join:" " }}
+                {{ form.digit_5.errors|join:" " }}
+                {{ form.digit_6.errors|join:" " }}
+              </span>
+            </div>
+            <!-- فیلد مخفی که کد کامل برای ارسال به جنگو در آن قرار می‌گیرد -->
+            <input type="hidden" id="otp-value" name="otp" />
+
+            <p id="otp-error" class="error-text" style="display:none; justify-content:center;"></p>
+
+            <div class="otp-meta">
+              <span>زمان باقی‌مانده: <span class="timer" id="timer">۰۲:۰۰</span></span>
+              <!-- <button type="button" class="btn-link" id="resend">ارسال مجدد کد</button> -->
+            </div>
+            {% if form.non_field_errors %}
+              <div class="error-text show-error" style="justify-content: center;margin-top: 5px;">
+                <span>{{ form.non_field_errors|join:" " }}</span>
+              </div>
+            {% elif otp_delete %}
+              <div class="error-text show-error" style="justify-content: center; margin-bottom: 15px;">
+                <span>کد شما باطل شد. لطفاً دوباره ثبت‌نام کنید.</span>
+              </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn--primary">تأیید و ورود</button>
+
+            <p class="card__foot" style="margin-top: 8px;">
+              ایمیل اشتباه است؟ <a class="link" href="register.html">تغییر ایمیل</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src='{% static "assets/js/app.js" %}'></script>
+<!--  <script src="assets/js/otp.js"></script>-->
+</body>
+</html>

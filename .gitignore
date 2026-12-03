@@ -1,0 +1,37 @@
+# ==================================
+# Django & Python .gitignore
+# ==================================
+
+# 1. Environment variables & Secrets (بسیار مهم)
+.env
+.env.*
+*.env
+
+# 2. Virtual Environments (محیط‌های مجازی)
+venv/
+.venv/
+env/
+ENV/
+
+# 3. Python compiled files (فایل‌های کامپایل شده)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 4. Django specific files (فایل‌های مخصوص جنگو)
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+
+# 5. VS Code settings (تنظیمات شخصی ادیتور)
+.vscode/
+
+# 6. OS generated files (فایل‌های سیستم‌عامل)
+.DS_Store
+Thumbs.db
+
+# JetBrains IDEs (PyCharm, etc.)
+.idea/

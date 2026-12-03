@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<!--
+  pycourse — صفحه ورود (Login)
+  قالب آموزشی دوره جنگو | بدون AJAX؛ ارسال فرم با متد POST.
+  نکته‌های مربوط به جنگو داخل کامنت‌های HTML نوشته شده‌اند.
+-->
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ورود | pycourse</title>
+  <link rel="stylesheet" href='{% static "assets/css/style.css"%}' />
+</head>
+<body>
+  <main class="auth">
+    <span class="blob blob--a"></span>
+    <span class="blob blob--b"></span>
+    <span class="blob blob--c"></span>
+
+    <!-- ستون برند -->
+    <aside class="brand">
+      <div class="brand__top reveal">
+        <span class="logo"><span>&lt;py/&gt;</span></span>
+        <span class="brand__name">
+          <b>pycourse</b>
+          <small>آموزش برنامه‌نویسی پایتون و هوش مصنوعی</small>
+        </span>
+      </div>
+
+      <div class="brand__art reveal">
+        <canvas data-constellation></canvas>
+        <div class="art-caption">
+          <h2>به مسیر یادگیری خوش آمدی</h2>
+          <p>کد بزن، تمرین کن و رشد کن — همراه با جامعه‌ی دانش‌پذیران pycourse.</p>
+        </div>
+      </div>
+
+      <div class="brand__foot reveal">
+        <span class="dot-live"></span>
+        <span>سامانه فعال است — نسخه آزمایشی دوره جنگو</span>
+      </div>
+    </aside>
+
+    <!-- ستون فرم -->
+    <section class="panel">
+      <div class="card">
+        <header class="card__head">
+          <h1 class="card__title">خوش برگشتی</h1>
+          <p class="card__sub">برای ادامه وارد حساب کاربری خود شوید.</p>
+        </header>
+
+        <!--
+          نکته جنگو:
+          method="post" است و در پروژه واقعی action را به URL مربوطه تنظیم کنید:
+          <form id="login-form" method="post" action="{% url 'login' %}" novalidate>
+          و بلافاصله پس از باز شدن تگ form، {% csrf_token %} را قرار دهید.
+          خطاهای سمت سرور را هم می‌توانید با {{ form.errors }} نمایش دهید.
+        -->
+        <form id="login-form" method="post" action="" novalidate>
+          {% csrf_token %}
+
+
+          <div class="form">
+
+                        <div class="field" id="f-email">
+              <label for="email">ایمیل یا شماره موبایل</label>
+              <div class="control">
+                <span class="icon-lead">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg>
+                </span>
+                {{ form.email_or_phone }}
+              </div>
+              <span class="error-text show-error">
+                <span>{{ form.email_or_phone.errors|join:" " }}</span> <!-- 👈 این span اضافه شد -->
+              </span>
+            </div>
+
+            <div class="field" id="f-password">
+              <label for="password">رمز عبور</label>
+              <div class="control">
+                <span class="icon-lead">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                </span>
+                {{ form.password }}
+                <button type="button" class="toggle-eye"></button>
+              </div>
+              <span class="error-text show-error">
+                <span>{{ form.password.errors|join:" " }}</span> <!-- 👈 این span اضافه شد -->
+              </span>
+            </div>
+
+            <!-- برای نمایش خطای رمز اشتباه (سرور) -->
+            {% if form.non_field_errors %}
+              <div class="error-text show-error" style=" justify-content: center;margin-bottom: 15px;">
+                <span>{{ form.non_field_errors|join:" " }}</span> <!-- 👈 این span اضافه شد -->
+              </div>
+            {% endif %}
+
+            <div class="between">
+              <label class="check-line">
+                <input type="checkbox" name="remember" />
+                <span class="check-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                مرا به خاطر بسپار
+              </label>
+              <a class="link" href="#">فراموشی رمز عبور؟</a>
+            </div>
+
+            <button type="submit" class="btn btn--primary">ورود به حساب</button>
+
+            <!-- بقیه کدها (شبکه‌های اجتماعی و...) -->
+
+            <div class="divider">یا ادامه با</div>
+
+            <div class="social">
+              <button type="button" class="btn btn--ghost">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-2 3.2-4.9 3.2-7.8Z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.6-2.7c-1 .7-2.3 1.1-3.6 1.1-2.8 0-5.1-1.9-6-4.4H2.3v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M6 14.4a6.6 6.6 0 0 1 0-4.2V7.4H2.3a11 11 0 0 0 0 9.8L6 14.4Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.1 1.6l3.1-3.1A11 11 0 0 0 2.3 7.4L6 10.2c.9-2.6 3.2-4.8 6-4.8Z"/></svg>
+                Google
+              </button>
+              <button type="button" class="btn btn--ghost">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8 0-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.7 1 .7 2v2.9c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+                GitHub
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <p class="card__foot">
+          حساب کاربری نداری؟ <a class="link" href= "{% url 'register' %}" >ساخت حساب</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src='{% static "assets/js/app.js" %}'></script>
+  <script src='{% static "assets/js/login.js"%}'></script>
+</body>
+</html>

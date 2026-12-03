@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کد تأیید حساب</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #0B1020; font-family: 'Vazirmatn', Tahoma, Arial, sans-serif; -webkit-font-smoothing: antialiased;">
+
+    <!-- کانتینر اصلی -->
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #0B1020; padding: 40px 10px;">
+        <tr>
+            <td align="center">
+
+                <!-- کارت ایمیل -->
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 480px; background-color: #161C2D; border: 1px solid #2A3448; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px -20px rgba(2, 6, 20, 0.75);">
+
+                    <!-- هدر (لوگوی pycourse) -->
+                    <tr>
+                        <td align="center" style="padding: 30px 20px 10px 20px;">
+                            <table border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
+                                <tr>
+                                    <td align="center" valign="middle" width="60" height="60" style="background-color: #4F7CFF; background-image: linear-gradient(140deg, #4F7CFF, #7C3AED); border-radius: 16px; box-shadow: 0 10px 30px -10px rgba(79,124,255,0.7); text-align: center; vertical-align: middle;">
+                                        <span style="color: #ffffff; font-size: 18px; font-weight: 800; letter-spacing: -0.5px; font-family: monospace; line-height: 1; display: block; padding-top: 3px;">&lt;py/&gt;</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- محتوای اصلی -->
+                    <tr>
+                        <td align="center" style="padding: 0 30px 30px 30px;">
+
+                            <!-- خوش‌آمدگویی -->
+                            <h2 style="margin: 0 0 10px 0; padding: 0; font-size: 22px; color: #F8FAFC; font-weight: 800;">
+                                خوش آمدید {{ user_name|default:"کاربر" }}!
+                            </h2>
+
+                            <p style="margin: 0 0 25px 0; font-size: 14px; color: #CBD5E1; line-height: 1.8;">
+                                اگر برای ورود به حساب کاربری خود در <strong style="color: #F8FAFC;">pycourse</strong> درخواست کد داده‌اید، از کد زیر استفاده کنید.
+                            </p>
+
+                            <!-- باکس کد OTP -->
+                            <div style="margin-bottom: 25px;">
+                                <div style="display: inline-block; background-color: #4F7CFF; border-radius: 12px; padding: 15px 40px; cursor: pointer; user-select: all; -webkit-user-select: all; box-shadow: 0 8px 24px -8px rgba(79, 124, 255, 0.55);">
+                                    <span style="font-size: 36px; font-weight: 800; color: #ffffff; letter-spacing: 10px; direction: ltr; font-family: monospace;">
+                                        {{ otp_code }}
+                                    </span>
+                                </div>
+                                <div style="margin-top: 10px; font-size: 12px; color: #94A3B8;">
+                                    (برای کپی، روی کد بالا دابل کلیک کنید)
+                                </div>
+                            </div>
+
+                            <!-- باکس اطلاعات -->
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #1B2336; border: 1px solid #2A3448; border-radius: 12px; margin-bottom: 25px;">
+                                <tr>
+                                    <td style="padding: 15px 20px; border-bottom: 1px solid #2A3448; text-align: right;">
+                                        <div style="font-size: 12px; color: #94A3B8; margin-bottom: 5px;">در حال ورود به</div>
+                                        <div style="font-size: 14px; font-weight: 700; color: #F8FAFC;">حساب کاربری pycourse</div>
+                                    </td>
+                                    <td align="left" style="padding: 15px 20px; border-bottom: 1px solid #2A3448; width: 50px;">
+                                        <!-- اصلاح آیکون قفل با جدول -->
+                                        <table border="0" cellpadding="0" cellspacing="0" width="32" height="32" style="background-color: rgba(79, 124, 255, 0.15); border-radius: 8px; margin: 0;">
+                                            <tr>
+                                                <td align="center" valign="middle" style="font-size: 16px; line-height: 1;">
+                                                    🔒
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 15px 20px; text-align: right;">
+                                        <div style="font-size: 12px; color: #94A3B8; margin-bottom: 5px;">اعتبار کد</div>
+                                        <div style="font-size: 14px; font-weight: 700; color: #F8FAFC;"> دقیقه ۲</div>
+                                    </td>
+                                    <td align="left" style="padding: 15px 20px; width: 50px;">
+                                        <!-- اصلاح آیکون ساعت با جدول -->
+                                        <table border="0" cellpadding="0" cellspacing="0" width="32" height="32" style="background-color: rgba(239, 68, 68, 0.15); border-radius: 8px; margin: 0;">
+                                            <tr>
+                                                <td align="center" valign="middle" style="font-size: 16px; line-height: 1;">
+                                                    ⏳
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- هشدار امنیتی -->
+                            <p style="margin: 0; font-size: 13px; color: #94A3B8; line-height: 1.8;">
+                                اگر این درخواست را شما ارسال نکرده‌اید، لطفاً این ایمیل را نادیده بگیرید و رمز عبور خود را تغییر دهید.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- فوتر -->
+                    <tr>
+                        <td align="center" style="background-color: #1B2336; padding: 20px; border-top: 1px solid #222B3D;">
+                            <p style="margin: 0 0 10px 0; font-size: 12px; color: #94A3B8;">
+                                <a href="#" style="color: #4F7CFF; text-decoration: none; margin: 0 5px;">قوانین و حریم خصوصی</a> |
+                                <a href="#" style="color: #4F7CFF; text-decoration: none; margin: 0 5px;">شرایط استفاده</a>
+                            </p>
+                            <p style="margin: 0; font-size: 11px; color: #5C6B86;">
+                                pycourse - آموزش برنامه‌نویسی پایتون و هوش مصنوعی<br>
+                                این ایمیل به صورت خودکار ارسال شده است. لطفاً به آن پاسخ ندهید.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

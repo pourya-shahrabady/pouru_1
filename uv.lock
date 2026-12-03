@@ -1,0 +1,71 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "asgiref"
+version = "3.13.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6b/90/f5fce14e95fccf53b58e8e2c47cd84d40d105d64073ae1ac75166db150e0/asgiref-3.13.0.tar.gz", hash = "sha256:034cc8cbf72d00553b4be256703ac545120b4e50af13b49dec99da899aeeecb4", size = 52941, upload-time = "2026-10-23T08:13:14.715Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2e/b0/ec211e1f7966247cb6469158d856bac9aa4c2fe13621bd6a352e4f850453/asgiref-3.13.0-py3-none-any.whl", hash = "sha256:f9596a2434512686473d50f96ff6207fbba49ae1a785dfac614df4aeb085674d", size = 27593, upload-time = "2026-10-23T08:13:13.394Z" },
+]
+
+[[package]]
+name = "django"
+version = "6.1.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asgiref" },
+    { name = "sqlparse" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz", hash = "sha256:b5d2d9e35295065d13b1927b3f19a59bd119f737aa6299def14ccca1ae3c8c0d", size = 11306257, upload-time = "2026-11-03T15:21:26.142Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/77/f2/adbe0352c6673f7b608724be5f69962c80ba1d06f8ed60fa4bfbec258b08/django-6.1.3-py3-none-any.whl", hash = "sha256:a0530e3fdac55d34ccc5893c36f6c57d7a7083064f3d414537e51473648b3290", size = 8424610, upload-time = "2026-11-03T15:21:19.64Z" },
+]
+
+[[package]]
+name = "pouru-1"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "django" },
+    { name = "python-dotenvx" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "django", specifier = ">=6.1.3" },
+    { name = "python-dotenvx", specifier = ">=3.1.1" },
+]
+
+[[package]]
+name = "python-dotenvx"
+version = "3.1.1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a9/84/01998f8eadf9e746802a6717eb0d636e6df22d25b57eae987d02fb37f755/python_dotenvx-3.1.1-cp38-abi3-macosx_10_12_x86_64.whl", hash = "sha256:955d6f16402994215d1a08777eeec420b71519bc4f3cf9d07687f237c7bdf963", size = 1574467, upload-time = "2026-11-15T20:02:07.397Z" },
+    { url = "https://files.pythonhosted.org/packages/33/8c/722a82704e2e062e66197c48df75bf206534b4057b4c8c0d1f1aa01535ae/python_dotenvx-3.1.1-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:ba2f04615c5adb0d80b038ea0be425739b39a05710c5bfeca2aed4fe38fab1e0", size = 1518679, upload-time = "2026-11-15T20:02:09.2Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/1a/c326f0c9ae526bfb21718c516817d85c58a2867ac66ef354de25186ae535/python_dotenvx-3.1.1-cp38-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:be2f767067f9d8bad62838cdd3171198c46d6a4d930a972c0de346f272dbb7db", size = 1696132, upload-time = "2026-11-15T20:02:10.741Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/10/0788c5d0520affbe495c17d07cd71cf86039b09ec73e26f1038b7580658f/python_dotenvx-3.1.1-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:edd2f8bad4e39a7fc006793915c88465b24f38454b583e3e7680da7183a89c50", size = 1719320, upload-time = "2026-11-15T20:02:12.187Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/16/cd93672d4e08c298ef62a98632ecc7902ae6208f7c210cd56acf92b44b87/python_dotenvx-3.1.1-cp38-abi3-win_amd64.whl", hash = "sha256:d5b3d840cf72193a0a58e6906b084648882946b391a513a27532ea0755069d05", size = 1446873, upload-time = "2026-11-15T20:02:13.544Z" },
+]
+
+[[package]]
+name = "sqlparse"
+version = "0.6.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7e/e0/361c764ea58cc1a75f7b4b424a74b08449db8bfa5e9199c7275999fdd1b9/sqlparse-0.6.1.tar.gz", hash = "sha256:ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7", size = 182236, upload-time = "2026-11-01T18:06:45.951Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/df/ff/2fee788e82e75be8f210c65c5d103bf44c880e3769c884652a4cd911b8ba/sqlparse-0.6.1-py3-none-any.whl", hash = "sha256:3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f", size = 51200, upload-time = "2026-11-01T18:06:47.434Z" },
+]
+
+[[package]]
+name = "tzdata"
+version = "2026.6"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz", hash = "sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d", size = 201017, upload-time = "2026-10-28T09:57:09.137Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl", hash = "sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec", size = 348210, upload-time = "2026-10-28T09:57:07.276Z" },
+]
